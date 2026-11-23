@@ -13,7 +13,7 @@ App Store Connect › Apps › **Ambit: Quartet** (bundle `com.samuelling.ambit`
 | Category | Music · secondary: Entertainment |
 | Content rights | **Yes**, it accesses third-party content, and has the rights: Open-Meteo weather (CC BY 4.0, credited in the app and listing) and CelesTrak's public satellite catalog |
 | Age rating | Answer **None / No** to every question → **4+** (no web browsing, user content, messaging, ads, gambling, medical claims) |
-| Privacy Policy URL | https://samuelling.github.io/Aether/docs/ambit/privacy.html |
+| Privacy Policy URL | https://linglab.org/aether/docs/ambit/privacy.html |
 | Copyright | **⟶ you**: e.g. `2026 Sam Ling` |
 | EU Digital Services Act | **⟶ you**: trader or non-trader (see below) |
 
@@ -73,8 +73,8 @@ Weather data by Open-Meteo.com. Satellite data from CelesTrak. Headphones recomm
 
 **Keywords** (95/100): `ambient,generative,drone,weather,satellite,bluetooth,eno,sleep,focus,soundscape,synth,piano,dub`
 
-**Support URL**: https://samuelling.github.io/Aether/docs/ambit/index.html#support
-**Marketing URL** (optional): https://samuelling.github.io/Aether/docs/ambit/index.html
+**Support URL**: https://linglab.org/aether/docs/ambit/index.html#support
+**Marketing URL** (optional): https://linglab.org/aether/docs/ambit/index.html
 
 **Build**: upload build **1.0 (2)** first. Build 1 on TestFlight predates the pure-sine Bellweathered drone; the project is already bumped to 2.
 

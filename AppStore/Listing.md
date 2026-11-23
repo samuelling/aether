@@ -12,8 +12,8 @@ Copy each field into App Store Connect › your app (App Store tab, App Informat
 | Keywords | `ambient,generative,drone,eno,bluetooth,synth,pad,meditation,sleep,focus,instrument,radio,soundscape` | 99/100 |
 | Category | Music (secondary: Entertainment) | |
 | Price | Free | |
-| Privacy Policy URL | https://samuelling.github.io/Aether/docs/aether/privacy.html | |
-| Support URL | https://samuelling.github.io/Aether/docs/#support | |
+| Privacy Policy URL | https://linglab.org/aether/docs/aether/privacy.html | |
+| Support URL | https://linglab.org/aether/docs/#support | |
 
 **Promotional text** (162/170)
 
@@ -74,8 +74,8 @@ The optional "Duo" feature pairs with our companion app Bellweathered on a secon
 | Keywords | `ambient,weather,generative,drone,bells,sleep,focus,meditation,rain,wind,soundscape,eno,synth` | 92/100 |
 | Category | Music (secondary: Entertainment) | |
 | Price | Free | |
-| Privacy Policy URL | https://samuelling.github.io/Aether/docs/bellweather/privacy.html | |
-| Support URL | https://samuelling.github.io/Aether/docs/#support | |
+| Privacy Policy URL | https://linglab.org/aether/docs/bellweather/privacy.html | |
+| Support URL | https://linglab.org/aether/docs/#support | |
 
 **Promotional text** (138/170)
 
