@@ -35,6 +35,12 @@ struct AboutAmbit: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
+                        Text("Room lights").font(.headline)
+                        Text("If you have a Philips Hue Bridge, Ambit can fade a room's lamps along with the music, from the same weather, satellites and signals. It's off until you connect one. Ambit talks straight to the bridge over your Wi-Fi; no Hue account or internet service is involved.")
+                            .font(.callout)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
                         Text("What leaves your phone").font(.headline)
                         Text(Edition.name == "Ambit Name"
                              ? "Everything is computed on the phone. Ambit asks Open-Meteo for the weather at your rounded location and CelesTrak for the satellite catalog, and your phone's name lookups go to the resolver chosen in Leitmotif's settings. Nothing is recorded or sent anywhere else."

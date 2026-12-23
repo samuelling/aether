@@ -8,6 +8,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  lights:
+    # Ambit's room lights: the score, and the Hue client against a mock bridge.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the lights
+        run: |
+          set -o pipefail
+          Tests/Lights/run.sh 2>&1 | tee test.log
+      - name: Surface failures as annotations
+        if: failure()
+        run: grep -E "error:|FAIL" test.log | head -20 | sed 's/^/::error::/' || true
   build:
     runs-on: macos-15
     strategy:

@@ -78,6 +78,7 @@ struct AmbitHome: View {
     let onOpen: (Layer) -> Void
     @State private var showSettings = false
     @State private var showAbout = false
+    @State private var showLights = false
 
     var body: some View {
         ZStack {
@@ -100,6 +101,7 @@ struct AmbitHome: View {
                     }
                     .padding(.horizontal, 12)
                     .background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.04)))
+                    LightsRow(model: ensemble.lights) { showLights = true }
                     Text("In the background, Leitmotif, Bellweathered and Orbitakt carry on live and in step. iOS stops Bluetooth scanning for apps out of view, so Aether holds the last room it heard and plays it until you're back.")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
@@ -112,6 +114,9 @@ struct AmbitHome: View {
         }
         .sheet(isPresented: $showSettings) {
             AmbitSettings().presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $showLights) {
+            LightsView(model: ensemble.lights).presentationDetents([.large])
         }
         .sheet(isPresented: $showAbout) {
             AboutAmbit().presentationDetents([.large])

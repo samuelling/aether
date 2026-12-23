@@ -47,6 +47,14 @@ final class RhythmModel: NSObject, ObservableObject {
         TrackSpec(family: .swarm, sound: "hat", color: Color(red: 0.45, green: 0.75, blue: 1.0), target: 5),
         TrackSpec(family: .belt, sound: "gate hat", color: Color(red: 0.85, green: 0.6, blue: 1.0), target: 2),
     ]
+    /// The tracks' colors for the room lights: the same hues, fuller, since a lamp has no black
+    /// background to show a pastel against.
+    static let lightColors: [LightRGB] = [
+        LightRGB(r: 1.0, g: 0.22, b: 0.02),
+        LightRGB(r: 0.10, g: 1.0, b: 0.25),
+        LightRGB(r: 0.08, g: 0.40, b: 1.0),
+        LightRGB(r: 0.60, g: 0.12, b: 1.0),
+    ]
     static let crewColor = Color(red: 1.0, green: 0.85, blue: 0.4)
 
     // What the sky is doing
@@ -394,7 +402,7 @@ final class RhythmModel: NSObject, ObservableObject {
         let ids = Set(close.map(\.id))
         let fresh = close.filter { !pingIDs.contains($0.id) }
         pingIDs = ids
-        pings.removeAll { now - $0.t > 6 }
+        pings.removeAll { now - $0.t > 15 }     // the lights' swell outlasts the dome's ring
         guard isPlaying, let b = fresh.max(by: { $0.el < $1.el }), now - lastPing > 1.2 else { return }
         lastPing = now
         let p = engine.params

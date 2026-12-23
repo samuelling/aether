@@ -90,6 +90,8 @@ final class Ensemble: ObservableObject {
     let sky: SkyModel
     let motif: LeitmotifModel
     let orbit: RhythmModel
+    /// The room's Hue lights, playing along. Off until someone connects a bridge.
+    let lights = LightsModel()
 
     @Published private(set) var playing: [Bool] = Layer.allCases.map { _ in false }
     @Published private(set) var inBackground = false
@@ -136,10 +138,12 @@ final class Ensemble: ObservableObject {
                 MainActor.assumeIsolated {
                     self?.playing = [v.0, v.1, v.2, v.3]
                     self?.updateIdle()
+                    self?.lights.musicChanged(playing: self?.anyPlaying ?? false)
                 }
             }
             .store(in: &bag)
         applyGains()
+        lights.source = { [weak self] in self?.lightInputs() ?? LightInputs() }
     }
 
     func isPlaying(_ l: Layer) -> Bool { playing[l.rawValue] }
@@ -205,6 +209,37 @@ final class Ensemble: ObservableObject {
     func refreshLoads() {
         let l = audio.loads
         if l != loads { loads = l }
+    }
+
+    /// What the lights play from: the pad's mix, and what each instrument hears.
+    private func lightInputs() -> LightInputs {
+        let g = zip(gains, playing).map { $1 ? $0 : 0 }
+        var i = LightInputs()
+        i.bell = g[Layer.bell.rawValue]
+        i.orbit = g[Layer.orbit.rawValue]
+        i.aether = g[Layer.aether.rawValue]
+        i.motif = g[Layer.motif.rawValue]
+
+        let w = sky.weather
+        i.tempF = w.temp
+        i.wind = w.wind
+        i.cloud = w.cloud
+        i.day = sky.day
+        i.gust = sky.gustNow
+
+        for (spec, track) in zip(RhythmModel.lightColors, orbit.tracks) where !track.muted {
+            for h in track.hits {
+                i.sats.append(.init(bearing: h.phase, height: h.vel, color: spec))
+            }
+        }
+        let now = ProcessInfo.processInfo.systemUptime
+        i.passes = orbit.pings.map { .init(bearing: $0.az / 360, age: now - $0.t) }
+        let crew = orbit.snapshot.blips.filter { $0.family == .crew && $0.el > 5 }.map(\.el).max()
+        i.crew = crew.map { sin(Double($0) * .pi / 180) } ?? 0
+
+        i.air = field.air
+        i.voice = motif.voice
+        return i
     }
 
     private func applyGains() {
