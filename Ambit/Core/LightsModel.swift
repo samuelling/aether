@@ -431,7 +431,11 @@ final class LightsModel: ObservableObject {
     }
 
     private func putBack(_ bridge: HueBridge) async {
-        guard !before.isEmpty, let now = try? await bridge.lamps() else { return }
+        guard !before.isEmpty else { return }
+        guard let now = try? await bridge.lamps() else {
+            leftOver = true         // out of reach just now; offer it on the lights page
+            return
+        }
         for l in now {
             // Off now means someone switched it off while the music played. Leave it.
             guard let was = before[l.id], l.state.on else { continue }

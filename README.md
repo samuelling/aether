@@ -53,6 +53,7 @@ To run Bellweathered, pick the **Bellweather** scheme in Xcode's toolbar (next t
 - **The mix pad.** The home screen is a joystick with the instruments around it: Orbitakt above (space), Bellweathered below (land), Leitmotif to the right, Aether to the left. Push the puck toward one and it swells about 3 dB, the one opposite fades out and the two beside hold, smoothly in between. Double-tap the pad to centre it. Under it, each instrument has a level and an on/off switch.
 - **Pages.** Tap an instrument to open its own screen (radar, sky, ledger, dome) with all its settings. The page slides in toward that instrument, and the back button slides it back.
 - **In the background.** Ambit uses the audio background mode and mixes with other audio. Leitmotif, Bellweathered and Orbitakt carry on live. iOS stops delivering Bluetooth advertisements to apps out of view, so Aether *holds the last room it heard*: its emitters keep singing their loops, tempo and air hold, nobody ages out, and its chord timeline keeps turning so the others still change chords with it. Back in front, it rescans and goes live again. Settings › Keep the screen on is there for when you want a live room.
+- **Room lights.** With a Philips Hue Bridge on the Wi-Fi, a room's lamps play along (`LightScore` is the mapping, `HueBridge` the client, `LightsModel` the conductor; all in `Ambit/Core`). Slow fades only, under a brightness ceiling, and the lamps go back when the music stops. `Tests/Lights/run.sh` checks the mapping and the client against a mock bridge.
 
 Two builds, like Leitmotif's:
 

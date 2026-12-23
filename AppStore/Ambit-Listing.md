@@ -94,6 +94,12 @@ Bellweathered's Settings has a "Simulated" weather switch to hear different cond
 
 **Version release**: **⟶ you**: release automatically when approved, or manually.
 
+### Next update: room lights
+
+- Bump the version (1.1) and build before archiving.
+- **What's New**: `Room lights: connect a Philips Hue Bridge and Ambit fades a room's lamps along with the music, from the same weather, satellites and signals.`
+- Add to the review notes, with a link to a short video of it working: `Optional: "Room lights" connects to a Philips Hue Bridge on the local network (hence the Local Network permission). It needs that hardware; without it, the Room lights page shows a live preview of the lamps while music plays. Video: LINK`
+
 ## 5. Things App Store Connect checks that are already done
 
 - Export compliance: `ITSAppUsesNonExemptEncryption = NO` is in the build, so no questions.
